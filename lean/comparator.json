@@ -1,0 +1,33 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "LeeDiam.sec1_order_vertices",
+    "LeeDiam.sec1_chain_vertices",
+    "LeeDiam.sec1_same_vertices",
+    "LeeDiam.lem_2_2",
+    "LeeDiam.lem_3_1_pairs",
+    "LeeDiam.lem_3_2",
+    "LeeDiam.lem_4_14",
+    "LeeDiam.lem_6_2_v",
+    "LeeDiam.thm_3_3",
+    "LeeDiam.lem_5_1",
+    "LeeDiam.thm_6_7",
+    "LeeDiam.lem_2_4",
+    "LeeDiam.thm_4_1",
+    "LeeDiam.thm_6_13",
+    "LeeDiam.prop_2_3",
+    "LeeDiam.thm_1_3",
+    "LeeDiam.thm_1_3_consequence",
+    "LeeDiam.thm_1_4",
+    "LeeDiam.thm_1_5",
+    "LeeDiam.lee_conjecture_fails"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

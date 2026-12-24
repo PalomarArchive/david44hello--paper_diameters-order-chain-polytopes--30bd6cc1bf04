@@ -1,0 +1,240 @@
+version: v0.4
+project:
+  name: >-
+    Diameters of the Order and Chain Polytopes of a Connected Poset (From Cited Edge Criteria)
+  description: >-
+    A minimal Lean 4.35.0 formalization of "Diameters of the order and chain polytopes of a
+    connected poset" (Dave Goel, v2.10, November 4, 2026), proving all main numbered results of
+    the paper — the two-sided disproof of Lee's conjecture on connected posets (Conjecture 1.1),
+    Theorem 1.3 (for k >= 1, the connected bands B_k with 3k elements, diam O(B_k) = k, and
+    diam C(B_k) <= floor(3(k+1)/4), giving arbitrarily large order-minus-chain gaps),
+    Theorem 1.4 (for n >= 4, the connected posets P_n with 2n^2 + 5n + 1 elements,
+    diam O(P_n) = 2, and diam C(P_n) = 4), Theorem 1.5 (diam O(P) <= 2 implies diam C(P) <= 4
+    for every finite poset P), Proposition 2.3, Lemmas 2.2, 2.4, 3.1, 3.2, 4.14, 5.1, and 6.2(v),
+    Theorems 3.3, 4.1, 6.7, and 6.13, and Stanley's vertex characterizations of O(P) and C(P) —
+    with zero custom Lean axioms, zero new mathematical results of this paper assumed, zero
+    native_decide, and zero proof holes in the library or solution. Of the 20 compared statements
+    in lean/RegistryChallenge.lean, 8 take no cited external inputs and 12 take explicit typed
+    inputs encoding the two halves of the paper's cited edge-adjacency criterion (Theorem 2.1):
+    OrderEdgeCriterion (Ikebe-Tamura 1995; Hibi-Li 2019; HLSS 2017 Lemma 1.1(a)) and
+    ChainEdgeCriterion (Chvatal 1975 with Stanley 1986; HLSS 2017 Lemma 1.1(b)).
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 52B05
+  - 06A07
+  - 05C12
+sources:
+- title: "Diameters of the order and chain polytopes of a connected poset"
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.23968824
+  type: paper
+  location: https://doi.org/10.5281/zenodo.23968824
+  relationship: formalizes
+  note: >-
+    Preprint, version 2.10, November 4, 2026 (concept Zenodo DOI 10.5281/zenodo.23716602;
+    Hexagon Math 2611.00523). Repository:
+    https://github.com/david44hello/paper_diameters-order-chain-polytopes
+- title: "A refinement of the edge theorem for order and chain polytopes"
+  authors:
+  - J. Lee
+  id: arXiv:2610.07413
+  type: paper
+  location: https://arxiv.org/abs/2610.07413
+  relationship: background
+  note: >-
+    Version 1 (October 5, 2026) stated Conjecture 29, Proposition 24, and Theorem 4;
+    versions 2 and 3 (October 12 and 24, 2026) withdrew Conjecture 29.
+- title: "Two poset polytopes"
+  authors:
+  - Richard P. Stanley
+  id: 10.1007/BF02187680
+  type: paper
+  location: https://doi.org/10.1007/BF02187680
+  relationship: background
+- title: "Ideal polytopes and face structures of some combinatorial optimization problems"
+  authors:
+  - Yoshiko T. Ikebe
+  - Akihisa Tamura
+  id: 10.1007/BF01592241
+  type: paper
+  location: https://doi.org/10.1007/BF01592241
+  relationship: background
+- title: "Cutting convex polytopes by hyperplanes"
+  authors:
+  - Takayuki Hibi
+  - Nan Li
+  id: 10.3390/math7050381
+  type: paper
+  location: https://doi.org/10.3390/math7050381
+  relationship: background
+- title: "On certain polytopes associated with graphs"
+  authors:
+  - Václav Chvátal
+  id: 10.1016/0095-8956(75)90041-6
+  type: paper
+  location: https://doi.org/10.1016/0095-8956(75)90041-6
+  relationship: background
+- title: "The numbers of edges of the order polytope and the chain polytope of a finite partially ordered set"
+  authors:
+  - Takayuki Hibi
+  - Nan Li
+  - Yumi Sahara
+  - Akihiro Shikama
+  id: 10.1016/j.disc.2016.12.012
+  type: paper
+  location: https://doi.org/10.1016/j.disc.2016.12.012
+  relationship: background
+status:
+  completeness: complete
+  scope: >-
+    Minimal Lean 4.35.0 formalization of all main numbered results of version 2.10 of the paper
+    (20 compared statements in lean/RegistryChallenge.lean: 8 without cited external inputs,
+    3 conditional on OrderEdgeCriterion, 2 conditional on ChainEdgeCriterion, and 7 conditional
+    on both OrderEdgeCriterion and ChainEdgeCriterion). Zero custom Lean axioms, zero new
+    mathematical results of this paper assumed, zero native_decide, and zero proof holes in
+    lean/LeeDiam/ or lean/RegistrySolution.lean (excluding the 20 open challenge placeholders in
+    lean/RegistryChallenge.lean). Other background facts (Lee's computer search, disjoint-union
+    remarks, equality of edge counts, and the expanded-version bound) and the two open questions
+    of Section 7 are outside the 20 compared statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The Lean footnote in the frozen v2.10 paper points to an earlier archive that takes Theorem 2.1
+    as given; this repository contains a separate minimal 20-statement package in which both halves
+    of Theorem 2.1 (OrderEdgeCriterion and ChainEdgeCriterion) are explicit typed theorem inputs
+    rather than custom axioms. Lean uses 0-based Fin indices for columns of Band k and target
+    indices of Pn n. The family-wide inputs in thm_1_3_consequence and thm_1_4 quantify over all
+    natural indices (extending the conclusion ranges k >= 1 and n >= 4), and lem_6_2_v proves
+    connectedness and cardinality of P_n for all natural n (extending the paper's n >= 2).
+    The library also contains Lean proofs of the intermediate results of Sections 4 and 6 without
+    proof holes; the Lake build checks the library, Comparator compares the 20 selected theorem
+    statements, and nanoda checks the exported proofs and their dependencies. The alignment table
+    lists the challenge-side statement locations in RegistryChallenge; their proved counterparts
+    are exported by RegistrySolution from LeeDiam.Paper.Statements. Other background facts
+    (Lee's computer search, disjoint-union remarks, equality of edge counts, and the expanded-version
+    bound) and the two open questions of Section 7 are outside the 20 compared statements.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: "The statements were compared with version 2.10 of the paper, and the proofs were checked with Lean's kernel and lake comparator."
+alignment:
+  namespace: LeeDiam
+  statements:
+  - source: "Section 1: for a finite poset P, vertices of O(P) are the indicator vectors of ideals (Stanley 1986)"
+    lean: LeeDiam.sec1_order_vertices
+    module: RegistryChallenge
+    status: proved
+    note: No cited external inputs.
+  - source: "Section 1: for a finite poset P, vertices of C(P) are the indicator vectors of antichains (Stanley 1986)"
+    lean: LeeDiam.sec1_chain_vertices
+    module: RegistryChallenge
+    status: proved
+    note: No cited external inputs.
+  - source: "Section 1 / Abstract: for a finite poset P, O(P) and C(P) have the same finite number of vertices"
+    lean: LeeDiam.sec1_same_vertices
+    module: RegistryChallenge
+    status: proved
+    note: No cited external inputs.
+  - source: "Lemma 2.2 (Components): for ideals J subseteq I and a union C of components of I \\ J, J union C and I \\ C are ideals"
+    lean: LeeDiam.lem_2_2
+    module: RegistryChallenge
+    status: proved
+    note: No cited external inputs.
+  - source: "Lemma 3.1 (comparable-pair characterization): exact characterization of comparable pairs in the band B_k"
+    lean: LeeDiam.lem_3_1_pairs
+    module: RegistryChallenge
+    status: proved
+    note: No cited external inputs.
+  - source: "Lemma 3.2 (Interval lemma): for a connected convex subset D of B_k, {i : b_i in D} is empty or an interval"
+    lean: LeeDiam.lem_3_2
+    module: RegistryChallenge
+    status: proved
+    note: No cited external inputs.
+  - source: "Lemma 4.14: arithmetic inequalities and initial values (g(0)=0, g(1)=1) for g(k) = floor(3(k+1)/4)"
+    lean: LeeDiam.lem_4_14
+    module: RegistryChallenge
+    status: proved
+    note: No cited external inputs (propext and Quot.sound only).
+  - source: "Definition 6.1 (cardinality count) and Lemma 6.2(v): for all n >= 0, P_n is connected and has 2n^2 + 5n + 1 elements"
+    lean: LeeDiam.lem_6_2_v
+    module: RegistryChallenge
+    status: proved
+    note: No cited external inputs.
+  - source: "Theorem 3.3: for every k >= 1, diam O(B_k) = k"
+    lean: LeeDiam.thm_3_3
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit input OrderEdgeCriterion (Band k).
+  - source: "Lemma 5.1 (Pair lemma): for finite P, if diam O(P) <= 2 and p, q, r are three distinct pairwise incomparable elements, then p and q have a common lower or upper bound"
+    lean: LeeDiam.lem_5_1
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit input OrderEdgeCriterion P.
+  - source: "Theorem 6.7: for every n >= 2, diam O(P_n) = 2"
+    lean: LeeDiam.thm_6_7
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit input OrderEdgeCriterion (Pn n).
+  - source: "Lemma 2.4 (Splits): for finite P, chain distances reduce to splits (A subseteq X, B subseteq Y) and diam C(P) equals the supremum of split distances"
+    lean: LeeDiam.lem_2_4
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit input ChainEdgeCriterion P.
+  - source: "Theorem 4.1: for every k >= 1, diam C(B_k) <= floor(3(k+1)/4)"
+    lean: LeeDiam.thm_4_1
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit input ChainEdgeCriterion (Band k).
+  - source: "Theorem 6.13: for every n >= 4, the target antichains A, B of Definition 6.1 satisfy d_C(A, B) = 4 and diam C(P_n) = 4"
+    lean: LeeDiam.thm_6_13
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit inputs OrderEdgeCriterion (Pn n) and ChainEdgeCriterion (Pn n).
+  - source: "Proposition 2.3 (Components): for finite P, distances bounded by components, component-exchange walks, and both diameters at most w(P)"
+    lean: LeeDiam.prop_2_3
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit inputs OrderEdgeCriterion P and ChainEdgeCriterion P.
+  - source: "Theorem 1.3: for k >= 1, B_k is connected, |B_k| = 3k, diam O(B_k) = k, and diam C(B_k) <= floor(3(k+1)/4)"
+    lean: LeeDiam.thm_1_3
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit inputs OrderEdgeCriterion (Band k) and ChainEdgeCriterion (Band k).
+  - source: "Theorem 1.3 consequence: for k >= 1, diam O(B_k) - diam C(B_k) >= ceil((k-3)/4), unbounded along connected B_k; B_8 is connected, has 24 elements, and gap >= 2"
+    lean: LeeDiam.thm_1_3_consequence
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit inputs OrderEdgeCriterion and ChainEdgeCriterion for all Band k.
+  - source: "Theorem 1.4: for n >= 4, P_n is connected, |P_n| = 2n^2 + 5n + 1, diam O(P_n) = 2, and diam C(P_n) = 4; P_4 is connected, has 53 elements, and gap 2"
+    lean: LeeDiam.thm_1_4
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit inputs OrderEdgeCriterion and ChainEdgeCriterion for all Pn n.
+  - source: "Theorem 1.5: for every finite poset P, diam O(P) <= 2 implies diam C(P) <= 4"
+    lean: LeeDiam.thm_1_5
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit inputs OrderEdgeCriterion P and ChainEdgeCriterion P.
+  - source: "Section 1 / Conjecture 1.1: Lee's conjecture fails in both directions on connected posets"
+    lean: LeeDiam.lee_conjecture_fails
+    module: RegistryChallenge
+    status: proved
+    note: Conditional on explicit inputs OrderEdgeCriterion and ChainEdgeCriterion for Band 8 and Pn 4.
